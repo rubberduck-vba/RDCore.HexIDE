@@ -16,6 +16,7 @@ This repository holds **RDCore for HexIDE**, the add-in that brings the [RDCore]
 The platform itself, the RD-VBA runtime included, lives in the [RDCore](https://github.com/rubberduck-vba/RDCore) repository and runs as separate processes.
 
 [![Build and Test](https://github.com/rubberduck-vba/RDCore.HexIDE/actions/workflows/build.yml/badge.svg)](https://github.com/rubberduck-vba/RDCore.HexIDE/actions/workflows/build.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rubberduck-vba/RDCore.HexIDE/badges/coverage.json)](https://github.com/rubberduck-vba/RDCore.HexIDE/actions/workflows/build.yml)
 
 ## Installation
 
