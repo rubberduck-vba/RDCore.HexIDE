@@ -19,7 +19,7 @@ La plateforme elle-même, incluant le _runtime_ RD-VBA, se trouve dans le dépô
 
 ## Installation
 
-L'add-in est publié en [préversions](https://github.com/rubberduck-vba/RDCore.HexIDE/releases) **alpha**, pour évaluation. Il fonctionne avec HexIDE compilé à partir de sa branche principale, depuis le lot 377, qui offre les points d'extension sur lesquels il s'appuie.
+L'add-in est publié en [préversions](https://github.com/rubberduck-vba/RDCore.HexIDE/releases) **alpha**, pour évaluation. Il fonctionne avec [HexIDE](https://github.com/hexide-io/HexIDE/releases) 0.7.0 ou une version ultérieure, qui offre les points d'extension sur lesquels il s'appuie.
 
 Téléchargez `rdcore-hexide-<version>-win-x64.zip`, vérifiez-le à l'aide de son fichier `.sha256`, et extrayez-le dans le dossier `addins` à côté de l'exécutable de HexIDE : le dossier racine de l'archive est le paquet. L'add-in trouve ou installe ensuite la plateforme RDCore, comme décrit ci-dessous.
 
