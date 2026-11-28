@@ -100,7 +100,7 @@ public sealed class RDCoreServerTests : IDisposable
             },
             registered.ServerMethods.Keys.ToArray(), "every server-to-client method RDCore's protocol has");
         Assert.AreEqual("rdcore.", registered.CommandPrefix);
-        CollectionAssert.AreEquivalent(new[] { RefactoringCommands.Rename, RefactoringCommands.ShowReferences },
+        CollectionAssert.AreEquivalent(new[] { RefactoringCommands.Rename, RefactoringCommands.GoToLocation, RefactoringCommands.ShowReferences },
             registered.ClientCommands.Keys.ToArray(), "the client-side commands RDCore's code actions and code lenses send");
         Assert.AreSame(connection, server.Connection);
     }
