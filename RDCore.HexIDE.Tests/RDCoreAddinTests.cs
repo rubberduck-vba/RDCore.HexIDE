@@ -28,6 +28,25 @@ public class RDCoreAddinTests
         registration.Received(1).Dispose();
     }
 
+    // The forms a project lists are VB6 designers (RDProject.KindOf): HexIDE's own VB6 format reads and writes them, with its controls. A type
+    // that names none leaves each form out of the tree.
+    [TestMethod]
+    public void The_project_type_has_HexIDE_read_and_write_its_forms_in_its_VB6_format()
+    {
+        var host = Substitute.For<IHexIdeHost>();
+        host.Project.GetProjects().Returns([]);
+        AddinProjectType? type = null;
+        host.RegisterProjectType(Arg.Do<AddinProjectType>(registered => type = registered)).Returns(Substitute.For<IDisposable>());
+        var addin = new RDCoreAddin();
+
+        addin.Initialize(host);
+        addin.Dispose();
+
+        Assert.IsNotNull(type);
+        Assert.AreEqual("vb6", type.FormFormat);
+        Assert.IsNull(type.Forms, "a type supplies its forms' reader or names a format, never both");
+    }
+
     [TestMethod]
     public void The_add_in_contributes_RDCore_s_debugger_as_a_way_to_run_and_takes_it_out_when_it_goes()
     {
