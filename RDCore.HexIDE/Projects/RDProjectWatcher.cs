@@ -474,10 +474,17 @@ internal sealed class RDCoreProjectType(IUserPrompts prompts, TimeProvider? time
     /// <summary>What the Open Project dialog calls the files, in the user's language when the add-in starts.</summary>
     public static string Title => Strings.ProjectTypeTitle;
 
+    /// <summary>
+    /// The id of HexIDE's own format that reads and writes the forms, UserControls and PropertyPages a project lists: every one the
+    /// add-in lists is a Visual Basic 6.0 designer's (<see cref="RDProject.KindOf"/>).
+    /// </summary>
+    public const string FormFormat = "vb6";
+
     /// <summary>The type to register with HexIDE.</summary>
     public AddinProjectType Type => new(Title)
     {
         FileNames = [RDCore.SDK.Workspace.ProjectFile.FileName],
+        FormFormat = FormFormat,
         OpenAsync = (path, changes, cancellationToken) => Task.Run(() =>
         {
             RDProjectWatcher watcher;
